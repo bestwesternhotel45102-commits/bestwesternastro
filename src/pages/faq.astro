@@ -7,6 +7,7 @@
 // page-specific scripts in the scripts slot, both emitted unchanged.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { hotelNode, hotelRef, ldScript } from '../data/schema.ts';
+import { BUSINESS } from '../data/business.ts';
 import { LOWEST_NIGHTLY, WEEKLY_CALL_LINE } from '../data/rates.ts';
 
 const headExtras = `${ldScript(hotelNode())}
@@ -208,7 +209,7 @@ const bodyContent = `<div class="page-summary-bar" role="complementary" aria-lab
       <p style="margin-top:8px;font-size:0.9rem;">Or explore: <a href="/#rooms">our rooms</a> · <a href="/#amenities">amenities</a> · <a href="/explore">things to do in Vernal</a></p>
       <div class="faq-cta-btns">
         <a href="tel:4357896625" class="call">📞 (435) 789-6625</a>
-        <a href="/cdn-cgi/l/email-protection#e583978a8b918180968ea5878096919280969180978b9380978b8489cb868a88" class="email">✉️ Email Us</a>
+        <a href="mailto:${BUSINESS.email}" class="email">✉️ Email Us</a>
       </div>
     </div>
 

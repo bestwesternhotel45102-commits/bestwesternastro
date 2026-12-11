@@ -25,6 +25,14 @@
   --ubereats-rgb: 6, 193, 103;
 }
 
+/* Images get width/height attributes at build time (src/integrations/post-build.mjs)
+   so the browser can reserve their space. Without this rule the height
+   attribute would act as a fixed pixel height. :where() has zero specificity,
+   so every existing rule that sizes an image still wins. */
+:where(img[width][height]) {
+  height: auto;
+}
+
 /* ── RESET & BASE ── */
 * {
   margin: 0;

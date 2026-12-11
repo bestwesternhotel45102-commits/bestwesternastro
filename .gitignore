@@ -17,3 +17,6 @@ reports/
 reports/inbox/
 # os
 .DS_Store
+
+# FreeFileSync database (local sync tool)
+sync.ffs_db

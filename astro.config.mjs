@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import preact from '@astrojs/preact';
 import tailwindcss from '@tailwindcss/vite';
+import postBuild from './src/integrations/post-build.mjs';
 
 // ─────────────────────────────────────────────────────────────
 // Best Western Vernal Hotel — Astro 6 configuration
@@ -38,7 +39,8 @@ export default defineConfig({
   // Preflight is disabled in that entrypoint (ADR-004) so Tailwind can
   // never restyle the legacy global.css cascade.
   // ───────────────────────────────────────────────────────────
-  integrations: [preact()],
+  // postBuild adds image dimensions and writes sitemap.xml from the built pages.
+  integrations: [preact(), postBuild()],
   vite: {
     plugins: [tailwindcss()],
   },

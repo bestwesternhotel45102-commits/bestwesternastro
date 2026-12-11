@@ -201,15 +201,9 @@ export function hotelNodeFull(description: string) {
       `${BUSINESS.site.domain}/images/Breakfast-Room.webp`,
     ],
     starRating: { '@type': 'Rating', ratingValue: '3' },
-    // Carried over verbatim from the homepage's existing block. NOT verified
-    // against a review platform — flagged in the workbook as owner-confirmable.
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.5',
-      reviewCount: '47',
-      bestRating: '5',
-      worstRating: '1',
-    },
+    // No aggregateRating. The block carried over from the legacy site claimed
+    // 4.5 from 47 reviews with no recorded source; the owner had it removed on
+    // 2026-12-10. Do not add one back without a documented, current source.
     makesOffer: weeklyOffers(),
   };
 }

@@ -20,7 +20,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
-const HOTELISH = /Hotel|LodgingBusiness|LocalBusiness|Motel|Resort/;
+// Whole type names only: `HotelRoom` is a room, not a second hotel.
+const HOTELISH = /\b(Hotel|LodgingBusiness|LocalBusiness|Motel|Resort)\b/;
 
 const ids = new Map();
 const names = new Map();
