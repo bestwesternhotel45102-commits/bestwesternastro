@@ -99,10 +99,10 @@ export function hotelRef() {
 /** The hotel's IDENTITY: who and where it is. Safe to emit on every page — every
  *  value comes from `business.ts`, so no two pages can disagree.
  *
- *  Deliberately excludes offers, ratings, and imagery. Those are the homepage's
- *  fuller assertion (`hotelNodeFull()`); duplicating an `aggregateRating` onto
- *  pages that never carried one would be widening a claim under cover of a
- *  refactor. Same `@id` on both — the graph merges, the claims do not multiply. */
+ *  Deliberately excludes offers and imagery. Those are the homepage's fuller
+ *  assertion (`hotelNodeFull()`). No page carries a rating: the unsourced
+ *  `aggregateRating` and `starRating` were removed on 2026-12-10. Same `@id` on
+ *  both — the graph merges, the claims do not multiply. */
 export function hotelNode() {
   return {
     '@context': 'https://schema.org',
