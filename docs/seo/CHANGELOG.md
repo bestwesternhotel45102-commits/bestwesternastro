@@ -49,7 +49,6 @@ Not run: the Playwright visual snapshot suite (its baselines predate the Novembe
 
 ### Still open
 
-- The schema also declares `starRating: 3`. It has no recorded source either. It was outside the decision on the review rating, so it was left in place and needs an owner decision.
 - The logo file is 1536 × 1024 pixels and is displayed small. Worth resizing when images are next reviewed.
 - `www` redirect: see TECHNICAL-AUDIT.md, "T4 — exact change required".
 
@@ -57,7 +56,11 @@ Not run: the Playwright visual snapshot suite (its baselines predate the Novembe
 
 | Day | Check                                                                  | Result |
 | --- | ---------------------------------------------------------------------- | ------ |
-| 7   | Search Console has read the new sitemap; room pages shown as submitted |        |
+| 7   | Search Console has read the new sitemap; room pages shown as submitted | Done 2026-12-10: submitted and read the same day, status Success, 28 discovered pages (all 7 room pages included). |
 | 28  | Room pages indexed; `/link-map` dropped from the index                 |        |
 | 60  | CLS in the Core Web Vitals report                                      |        |
 | 90  | Review                                                                 |        |
+
+## 2026-12-10 — Star class removed from schema
+
+The homepage hotel schema declared `starRating: 3` with no recorded source. Removed on the owner's instruction. File: `src/data/schema.ts`. Tested: build, `verify:schema`, and the built homepage contains no `starRating` or `AggregateRating`.
