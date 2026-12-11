@@ -58,7 +58,7 @@ Fixed locally, awaiting owner review, not yet live: T1, T2, T3, T5, T10, T12, T1
 | T11 | Not started; optional.                                                                                                                  |
 | T15 | No action.                                                                                                                              |
 
-New finding from the schema review: the homepage hotel schema declares `starRating: 3` with no recorded source. Awaiting an owner decision.
+New finding from the schema review: the homepage hotel schema declares `starRating: 3` with no recorded source. Removed on the owner's instruction, 2026-12-10.
 
 ## T4 — exact change required
 

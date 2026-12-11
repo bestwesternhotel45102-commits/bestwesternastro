@@ -17,7 +17,7 @@ Date opened: 2026-12-10. Nothing on this list may be published or changed on the
 | #   | Question                                                                                         | Why it matters                              | Answer |
 | --- | ------------------------------------------------------------------------------------------------ | ------------------------------------------- | ------ |
 | 6   | Where do "4.5 stars, 47 reviews" in the homepage schema come from? | — | No source found. Removed on the owner's decision, 2026-12-10. |
-| 6a  | The schema also says the hotel is a 3-star property (`starRating: 3`). What is the source, and should it stay? | Unsourced rating data should not be published. |  |
+| 6a  | The schema said the hotel is a 3-star property (`starRating: 3`). | — | No source. Removed on the owner's instruction, 2026-12-10. |
 
 ## Amenities and policies
 

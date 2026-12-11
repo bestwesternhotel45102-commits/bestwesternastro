@@ -200,8 +200,8 @@ export function hotelNodeFull(description: string) {
       `${BUSINESS.site.domain}/images/61.webp`,
       `${BUSINESS.site.domain}/images/Breakfast-Room.webp`,
     ],
-    starRating: { '@type': 'Rating', ratingValue: '3' },
-    // No aggregateRating. The block carried over from the legacy site claimed
+    // No starRating and no aggregateRating. The 3-star class had no recorded
+    // source and was removed on the owner's instruction, 2026-12-10. The rating block carried over from the legacy site claimed
     // 4.5 from 47 reviews with no recorded source; the owner had it removed on
     // 2026-12-10. Do not add one back without a documented, current source.
     makesOffer: weeklyOffers(),
