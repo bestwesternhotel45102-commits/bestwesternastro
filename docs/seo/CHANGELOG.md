@@ -2,6 +2,37 @@
 
 One entry per release. Each entry records what changed, why, how it was tested, and the 7/28/60/90-day checkpoints once it is live.
 
+## 2026-12-22 — Corporate & crew lodging page indexed; public email replaced
+
+Status: **implemented and verified locally. Not committed, not pushed, not live.** Awaiting owner review.
+
+Why: the hotel's 2027 sales plan targets the people who book rooms for crews (oil and gas, rail, construction, government). The site had a corporate request form at `/corporate-rates`, but it was `noindex` and only a form, so a company searching for corporate lodging in Vernal had no page made for it.
+
+### Changes
+
+| File | Change |
+| --- | --- |
+| `src/pages/corporate-rates.astro` | Now indexed. Rebuilt as the corporate & crew lodging page: what a company account includes, a room table read from `rooms.ts` and `rates.ts`, who we house, how to open an account, the existing request form, an FAQ (with FAQPage schema), breadcrumbs, and a `Service` node that references the hotel by `@id`. Links to the four long-stay pages; none of them was rewritten (owner decision 5). |
+| `src/data/rates.ts` | `LONG_STAY_SAVING` / `LONG_STAY_LINE`: "Save up to 22% on stays of 30+ nights", approved by the owner 2026-12-22. No other tier published. |
+| `src/data/business.ts` | Public email is now bestwesternhotel45102@gmail.com (owner, 2026-12-22). |
+| 12 pages | The old SureStay address was typed into each page's contact block; each now reads `BUSINESS.email`. |
+| `src/components/Footer.astro` | "Corporate Lodging" link on every page. |
+| `docs/seo/FACTS-REQUIRING-VERIFICATION.md` | Answers to items 4, 7, 8, 11 and 18. |
+
+Owner answers used (2026-12-22): indoor pool and hot tub exist; every room has a kitchenette; the new email; the 22% line. The page does not state a company rate, billing terms, a minimum stay or a government rate as a number.
+
+### Tested
+
+- `npm run build`: 33 pages, sitemap 29 URLs (was 28; `/corporate-rates` added).
+- `verify:schema` (one hotel entity, now on 14 pages), `verify:pages`, `check:encoding`, `typecheck`, `lint`, `format:check`: all pass.
+- No `surestayplus53027` left in `src/` or `dist/`.
+- Viewed in a browser at desktop width and in a 390 px frame: no horizontal scroll; the table hides its Sleeps column on phones as the shared table style intends.
+
+### After release
+
+- Send one test request through the form and confirm it reaches the front desk. The notification address is the `FRONT_DESK_EMAIL` secret of the `lead-notify` Worker, which this repository cannot read; it may still be the old address.
+- Request indexing of `/corporate-rates` in Search Console.
+
 ## 2026-12-10 — Phase 3, first batch: six authorized technical fixes
 
 Status: **implemented and verified locally. Not committed, not pushed, not live.** Awaiting owner review.

@@ -1,54 +1,339 @@
 ---
 // src/pages/corporate-rates.astro
-// NEW page (AdventureOS Prompt 4) — corporate rate / room-block request form.
-// Utility page: noindex for now; the indexed corporate-lodging hub arrives in
-// Module 7 and will link here. Hosts the CorporateRateForm island.
+//
+// Corporate & crew lodging: the page for the person who books rooms for a
+// company (office manager, project coordinator, field supervisor, travel or
+// procurement). Indexed from 2026-12-22; until then it was a noindex form page
+// waiting for a hub that was never built, so a company searching for corporate
+// lodging in Vernal had no page made for it.
+//
+// It is NOT another extended-stay page (owner decision 5, 2026-12-10, keeps the
+// four long-stay pages as they are). Those answer a traveller's search; this one
+// answers the company's: rate, billing, room blocks, how to open an account.
+// It links to them rather than repeating them.
+//
+// WHAT THE COPY MAY SAY. Every claim is either already published elsewhere on
+// the site or confirmed by the owner on 2026-12-22 (kitchenette in every room,
+// indoor pool and hot tub, the public email, "save up to 22% on stays of 30+
+// nights"). Prices come from rates.ts and room details from rooms.ts. No
+// company rate, billing term, minimum stay or government rate is stated as a
+// number: those are quoted per account.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
 import CorporateRateForm from '../islands/CorporateRateForm.tsx';
 import { BUSINESS } from '../data/business.ts';
+import { LOWEST_NIGHTLY, LONG_STAY_LINE, RATES } from '../data/rates.ts';
+import { ROOMS, roomHref } from '../data/rooms.ts';
+import { hotelRef, ldScript } from '../data/schema.ts';
+
+const url = `${BUSINESS.site.domain}/corporate-rates`;
+const title = 'Corporate Lodging & Crew Rates in Vernal, UT | Best Western Vernal Hotel';
+const description = `Company accounts for crews working in the Uintah Basin: negotiated rates, direct billing, room blocks and a kitchenette in every room. ${LONG_STAY_LINE}.`;
+
+// The kitchenette line of each room, from the room's own audited feature list.
+const roomRows = ROOMS.map((r) => {
+  const kitchen = r.features.find((f) => f.label.startsWith('Kitchenette'));
+  return {
+    name: r.name,
+    href: roomHref(r.slug),
+    sleeps: r.sleeps,
+    kitchen: kitchen ? kitchen.label.replace(/^Kitchenette\s*[—-]\s*/, '') : 'Kitchenette',
+    price: r.nightly.price,
+    note: r.nightly.published ? r.nightly.note : '',
+  };
+});
+
+const faqs = [
+  {
+    q: 'How is a corporate rate set?',
+    a: `By volume and length of stay: the more room nights your company expects over the year, the better the rate. Published nightly rates start at ${LOWEST_NIGHTLY} ${RATES.taxNote}, and stays of 30 nights or more save up to 22%. Send the request form or call ${BUSINESS.phoneDisplay} and we will quote a written rate for your account.`,
+  },
+  {
+    q: 'Can you bill our company directly?',
+    a: `Yes, for approved company accounts. Billing is set up before the crew arrives, so nobody hands over a personal card at the front desk. Employees who travel on a per diem can also book and pay for their own rooms.`,
+  },
+  {
+    q: 'Do our people have to stay continuously to use the account?',
+    a: `No. The account is there whenever your people are in Vernal: a crew of ten for two weeks in March, three engineers for a month in July, one inspector for a few nights at a time. Tell us roughly how many room nights you expect in a year and we price the account on that.`,
+  },
+  {
+    q: 'Do all rooms have kitchens?',
+    a: `Every room has a kitchenette. Six of our seven room types have a two-burner cooktop, a sink, a microwave, a coffee maker and a full-height refrigerator. The Pet-Friendly Room has a sink, a microwave and a coffee maker.`,
+  },
+  {
+    q: 'Can you keep a crew together?',
+    a: `Yes. For three rooms or more we block adjacent rooms so the crew stays together. Rotations change, so names on a block can change too; confirm the crew list with us before arrival.`,
+  },
+  {
+    q: 'Is there parking for work trucks and trailers?',
+    a: `Yes. Parking is free for all vehicles, including work trucks, trailers and fleet vehicles.`,
+  },
+  {
+    q: 'Our crew arrives late at night. Is that a problem?',
+    a: `No. The front desk is staffed 24 hours. Standard check-in is 3:00 pm and check-out is 11:00 am.`,
+  },
+  {
+    q: 'Do you answer lodging RFPs?',
+    a: `Yes. Email your RFP to ${BUSINESS.email} or call ${BUSINESS.phoneDisplay}, and include room nights per month, dates, payment method and any rate cap.`,
+  },
+];
+
+const serviceSchema = ldScript({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: 'Corporate and crew lodging',
+  serviceType: 'Corporate lodging',
+  description,
+  url,
+  provider: hotelRef(),
+  areaServed: [
+    { '@type': 'City', name: 'Vernal, Utah' },
+    { '@type': 'Place', name: 'Uintah Basin, Utah' },
+  ],
+  audience: { '@type': 'BusinessAudience', name: 'Companies with crews and project staff in the Uintah Basin' },
+});
+
+const linkStyle = 'color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);';
 ---
 
 <BaseLayout
-  title="Corporate Rates & Room Blocks | Best Western Vernal Hotel"
-  description="Request negotiated corporate rates or a group room block at Best Western Vernal Hotel — reliable lodging for crews and companies working in the Uintah Basin."
-  canonical={`${BUSINESS.site.domain}/corporate-rates`}
-  robots="noindex, follow"
+  title={title}
+  description={description}
+  canonical={url}
+  ogTitle={title}
+  ogDescription={description}
+  ogImage={BUSINESS.site.ogImage}
+  twitterTitle={title}
+  twitterDescription={description}
+  twitterImage={BUSINESS.site.ogImage}
+  lastUpdated="December 2026"
 >
+  <Breadcrumbs
+    slot="schema"
+    items={[
+      { name: 'Home', url: BUSINESS.site.canonicalHome },
+      { name: 'Corporate & Crew Lodging', url },
+    ]}
+  />
+  <Fragment slot="schema" set:html={serviceSchema} />
+
   <section class="page-hero">
     <div class="page-hero-cnt">
       <p
         style="font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;color:var(--gold);font-weight:700;"
       >
-        Corporate Lodging — Uintah Basin
+        For companies with crews in the Uintah Basin
       </p>
       <h1
         style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:700;margin-bottom:18px;line-height:1.15;"
       >
-        Corporate Rates &amp;<br />Room Blocks
+        Corporate &amp; Crew Lodging<br />in Vernal, Utah
       </h1>
       <p
-        style="font-size:1.05rem;line-height:1.7;opacity:.88;max-width:620px;margin:0 auto;font-weight:300;"
+        style="font-size:1.05rem;line-height:1.7;opacity:.88;max-width:620px;margin:0 auto 24px;font-weight:300;"
       >
-        Negotiated rates for companies and crews working the basin, and group blocks that keep your
-        team together. Send the details below and our front desk will follow up — or call{' '}
-        <a href={`tel:${BUSINESS.phoneTel}`} style="color:var(--gold);font-weight:700;"
-          >{BUSINESS.phoneDisplay}</a
-        >.
+        One company account for every employee, contractor and subcontractor you send to Vernal:
+        a negotiated rate, direct billing, room blocks for crews and a kitchenette in every room.
       </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a
+          href="#request"
+          data-track="corporate_cta_click"
+          style="background:var(--gold);color:var(--navy);padding:13px 32px;border-radius:4px;text-decoration:none;font-weight:900;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;"
+          >Request a Company Rate</a
+        >
+        <a
+          href={`tel:${BUSINESS.phoneTel}`}
+          data-track="phone_call_corporate"
+          style="border:2px solid #fff;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:1px;"
+          >📞 {BUSINESS.phoneDisplay}</a
+        >
+      </div>
     </div>
   </section>
 
+  <div class="distance-bar">
+    {LONG_STAY_LINE.toUpperCase()} · KITCHENETTE IN EVERY ROOM · TRUCK &amp; TRAILER PARKING · 24-HOUR
+    FRONT DESK
+  </div>
+
   <div class="content-wrap">
-    <div
-      style="max-width:760px;margin:0 auto;background:#fff;border:1px solid rgba(var(--gold-rgb),.35);border-radius:8px;padding:clamp(1.25rem,4vw,2rem);"
-    >
-      <CorporateRateForm client:visible />
+    <div class="intro-pull">
+      <strong>If you book rooms for a crew, this page is for you.</strong> Most of our long-stay guests
+      are not booking for themselves. A coordinator in Vernal, Denver, Houston or Salt Lake City books
+      for them, someone else pays, and the dates move with the job. A company account handles that: one
+      agreed rate, one way to pay, and rooms whenever your people are in town.
     </div>
-    <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.25rem;">
-      Prefer email? Write us at{' '}
-      <a href={`mailto:${BUSINESS.email}`} style="color:var(--navy);font-weight:600;"
-        >{BUSINESS.email}</a
-      >.
-    </p>
+
+    <div class="content-section">
+      <h2>What a Company Account Includes</h2>
+      <ul class="feat-list">
+        <li>
+          <span><strong>One negotiated rate</strong>, priced on the room nights your company expects over the
+          year, not on one booking.</span>
+        </li>
+        <li>
+          <span><strong>{LONG_STAY_LINE}.</strong></span>
+        </li>
+        <li>
+          <span><strong>Direct billing</strong> for approved accounts, or employees on per diem book and pay
+          for themselves. Both can run under the same account.</span>
+        </li>
+        <li>
+          <span><strong>Room blocks</strong> of adjacent rooms so a crew stays together, with names that can
+          change as rotations change.</span>
+        </li>
+        <li>
+          <span><strong>No requirement to stay continuously.</strong> Use the account whenever your people are
+          in Vernal, for a few nights or a few months.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>Rooms Built for Long Jobs</h2>
+      <p>
+        Every room has a kitchenette, so a crew can cook dinner instead of expensing every meal. Rates
+        below are our published nightly rates; your company rate is quoted separately.
+      </p>
+      <div class="rates-table-wrap">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th scope="col">Room</th>
+              <th scope="col">Kitchenette</th>
+              <th scope="col">Sleeps</th>
+              <th scope="col">Nightly from</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              roomRows.map((r) => (
+                <tr>
+                  <td>
+                    <a href={r.href} style={linkStyle}>
+                      {r.name}
+                    </a>
+                  </td>
+                  <td>{r.kitchen}</td>
+                  <td>{r.sleeps || '—'}</td>
+                  <td>
+                    <span class="rate-price">{r.price}</span>
+                    {r.note && <div class="rate-note">{r.note}</div>}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <ul class="feat-list" style="margin-top:1.6rem;">
+        <li>Free hot breakfast before the shift</li>
+        <li>Guest laundry on site</li>
+        <li>Fitness room, indoor pool and hot tub</li>
+        <li>Free parking for work trucks, trailers and fleet vehicles</li>
+        <li>Front desk staffed 24 hours, for late arrivals and early starts</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>Who We House</h2>
+      <p>
+        The companies that keep the Uintah Basin working are the ones that fill our rooms: the people
+        they send are here for a job, often for weeks at a time.
+      </p>
+      <ul class="feat-list">
+        <li>Oil and gas operators and oilfield service companies: drilling, completion and production crews</li>
+        <li>Pipeline, midstream and utility contractors</li>
+        <li>Rail, road and heavy civil construction contractors and their subcontractors</li>
+        <li>Engineers, surveyors and inspectors</li>
+        <li>Plant maintenance and shutdown crews at mines and power plants</li>
+        <li>Federal, state and county government travelers</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>How to Set Up an Account</h2>
+      <ol style="list-style:decimal;padding-left:1.4rem;margin:1rem 0;color:var(--muted);line-height:1.8;font-weight:300;">
+        <li>
+          <strong>Send the request below</strong>, or call {BUSINESS.phoneDisplay}. Tell us the company,
+          the project, roughly how many people, and when they arrive.
+        </li>
+        <li>
+          <strong>We send a written rate</strong> and set up billing: direct to the company, or
+          individual payment on per diem.
+        </li>
+        <li>
+          <strong>Your crew checks in</strong> under the account. Changes to names or dates go to the
+          front desk.
+        </li>
+      </ol>
+      <p>
+        Want to see the rooms first? Ask for a tour when you send the request and we will show you the
+        rooms your crew would stay in, the kitchenettes, laundry, breakfast and parking.
+      </p>
+    </div>
+
+    <div id="request" class="content-section" style="scroll-margin-top:90px;">
+      <h2>Request a Company Rate or Room Block</h2>
+      <div
+        style="max-width:760px;margin:1rem auto 0;background:#fff;border:1px solid rgba(var(--gold-rgb),.35);border-radius:8px;padding:clamp(1.25rem,4vw,2rem);"
+      >
+        <CorporateRateForm client:visible />
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.25rem;">
+        Prefer email? Write to{' '}
+        <a href={`mailto:${BUSINESS.email}`} style="color:var(--navy);font-weight:600;"
+          >{BUSINESS.email}</a
+        >.
+      </p>
+    </div>
+
+    <FAQ faqs={faqs} />
+
+    <div class="content-section">
+      <h2>More for Long Stays</h2>
+      <ul class="feat-list">
+        <li>
+          <span><a href="/workforce-housing-vernal-utah" style={linkStyle}>Workforce housing</a>: how a crew
+          booking works, per diem and government travel</span>
+        </li>
+        <li>
+          <span><a href="/oilfield-housing-vernal" style={linkStyle}>Oilfield housing</a>: lodging for
+          drilling and field-service crews</span>
+        </li>
+        <li>
+          <span><a href="/long-stay-hotel-vernal-utah" style={linkStyle}>Long stays</a>: weekly and monthly
+          stays</span>
+        </li>
+        <li>
+          <span><a href="/weekly-hotel-rates-vernal-utah" style={linkStyle}>Weekly rates</a></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta-contact">
+    <h2>Talk to Us About Your Crew</h2>
+    <p>{LONG_STAY_LINE} · Kitchenette in every room · Free breakfast · Truck &amp; trailer parking</p>
+    <div class="contact-options">
+      <a href={`tel:${BUSINESS.phoneTel}`} class="contact-opt" data-track="phone_call_corporate">
+        <span class="icon">📞</span>
+        <span class="lbl">Call the Front Desk</span>
+        <span class="val">{BUSINESS.phoneDisplay}</span>
+      </a>
+      <a href={`mailto:${BUSINESS.email}`} class="contact-opt">
+        <span class="icon">✉️</span>
+        <span class="lbl">Email</span>
+        <span class="val">{BUSINESS.email}</span>
+      </a>
+      <a href="#request" class="contact-opt book" data-track="corporate_cta_click">
+        <span class="icon">🏢</span>
+        <span class="lbl">Company Account</span>
+        <span class="val">Request a Rate</span>
+      </a>
+    </div>
   </div>
 </BaseLayout>

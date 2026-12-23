@@ -177,6 +177,15 @@ export function nightlyQuote(nightly: number | null): NightlyQuote {
 export const WEEKLY_CALL_LINE = 'Weekly Rates — Call for Price';
 export const WEEKLY_CALL_PHRASE = 'call for price';
 
+/** The long-stay saving, as the owner approved it for publication on 2026-12-22:
+ *  "save up to 22% on stays of 30+ nights". Only this headline is public. The
+ *  strategy report's other tiers (12% from 3 nights, 18% from 5 and 14 nights)
+ *  are NOT published here; add them only when the owner approves them for the
+ *  site. The saving is off that night's room-type rate, never off a fixed $85,
+ *  so no per-night dollar figure is derived from it anywhere. */
+export const LONG_STAY_SAVING = { maxPct: 22, minNights: 30 } as const;
+export const LONG_STAY_LINE = `Save up to ${LONG_STAY_SAVING.maxPct}% on stays of ${LONG_STAY_SAVING.minNights}+ nights`;
+
 /** True when at least one monthly rate is published — gate monthly UI on this. */
 export const hasMonthlyRates: boolean = Object.entries(RATES.monthly)
   .filter(([k]) => k !== 'nights')

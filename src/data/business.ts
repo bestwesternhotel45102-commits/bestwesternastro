@@ -13,7 +13,9 @@ export const BUSINESS = {
   phoneDisplay: '(435) 789-6625',
   phoneTel: '4357896625',
   phoneE164: '+14357896625',
-  email: 'surestayplus53027@gmail.com',
+  // Public email confirmed by the owner 2026-12-22. It replaced the SureStay-era
+  // address, which named a brand the hotel no longer carries.
+  email: 'bestwesternhotel45102@gmail.com',
 
   // Address (NAP) — matches PostalAddress in every LocalBusiness block.
   address: {
