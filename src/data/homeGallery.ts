@@ -61,13 +61,13 @@ export const HOME_GALLERY: GalleryTile[] = [
   {
     src: 'images/61.webp',
     label: 'Hotel Exterior',
-    alt: 'Best Western Vernal Hotel exterior lit at night — Vernal, Utah',
+    alt: 'Best Western Naples/Vernal Hotel exterior lit at night — Vernal, Utah',
     wide: true,
   },
   {
     src: 'images/35.webp',
     label: 'Under the Stars',
-    alt: 'Best Western Vernal Hotel under a night sky — Vernal, Utah',
+    alt: 'Best Western Naples/Vernal Hotel under a night sky — Vernal, Utah',
   },
 
   // ── The rooms ──────────────────────────────────────────────────────────────
@@ -81,50 +81,50 @@ export const HOME_GALLERY: GalleryTile[] = [
   {
     src: 'images/Queen-Studio/Queen-Suite.webp',
     label: 'Studio Queen',
-    alt: 'Studio Queen with a queen bed and a two-seat sofa under the window — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Studio Queen with a queen bed and a two-seat sofa under the window — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/King-Studio/King-Studio5.webp',
     label: 'Studio King',
-    alt: 'Studio King bedroom with platform bed and reading lights — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Studio King bedroom with platform bed and reading lights — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Handicaped-Studio/Handicapped-studio4.webp',
     label: 'Accessible Studio King',
-    alt: 'Accessible Studio King bedroom with wide turning space — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Accessible Studio King bedroom with wide turning space — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Double-Queen-Studio/Double-Queen5.webp',
     label: 'Studio Two Queen',
-    alt: 'Studio Two Queen bedroom with two queen beds — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Studio Two Queen bedroom with two queen beds — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Pet-Friendly-King-Suite/Pet-Friendly-King-Suite3.webp',
     label: 'Pet-Friendly Room',
-    alt: 'Pet-friendly king room with desk, dining table and wood-style floors — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Pet-friendly king room with desk, dining table and wood-style floors — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Pet-Friendly-Double-Queen/Pet-Friendly-Double-Queen-Room2.webp',
     label: 'Pet-Friendly Studio Two Queen',
-    alt: 'Pet-friendly Studio Two Queen bedroom with wood-style floors — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Pet-friendly Studio Two Queen bedroom with wood-style floors — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Jacuzzi-Studio/Jacuzzi-Suite1.webp',
     label: 'Studio Jacuzzi King',
-    alt: 'Studio Jacuzzi King with a corner jacuzzi in the room beside the desk and wall-mounted TV — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Studio Jacuzzi King with a corner jacuzzi in the room beside the desk and wall-mounted TV — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
 
   // ── Breakfast ──────────────────────────────────────────────────────────────
   {
     src: 'images/Breakfast-Room-and-Foyer.webp',
     label: 'Breakfast Room & Foyer',
-    alt: 'Breakfast room looking through to the foyer and entrance — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Breakfast room looking through to the foyer and entrance — Best Western Naples/Vernal Hotel, Vernal Utah',
     wide: true,
   },
   {
     src: 'images/Breakfast-Room7.webp',
     label: 'Hot Breakfast, Included',
-    alt: 'Breakfast service counter with coffee machines, fresh fruit and hot food — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Breakfast service counter with coffee machines, fresh fruit and hot food — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     // Room1 rather than Room4: both are the dining room, but this one has the
@@ -132,12 +132,12 @@ export const HOME_GALLERY: GalleryTile[] = [
     // rather than the same tables from four angles.
     src: 'images/Breakfast-Room1.webp',
     label: 'Breakfast Dining Room',
-    alt: 'Breakfast dining room with marble-topped tables and a lounge seating area beyond — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Breakfast dining room with marble-topped tables and a lounge seating area beyond — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
   {
     src: 'images/Breakfast-Room6.webp',
     label: 'Coffee & Fresh Fruit',
-    alt: 'Coffee machines and a fruit basket beside the breakfast seating — Best Western Vernal Hotel, Vernal Utah',
+    alt: 'Coffee machines and a fruit basket beside the breakfast seating — Best Western Naples/Vernal Hotel, Vernal Utah',
   },
 ];
 

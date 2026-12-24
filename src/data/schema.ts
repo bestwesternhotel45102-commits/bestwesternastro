@@ -7,7 +7,7 @@
 // `TouristDestination.isPartOf`). None carried an `@id`, so a crawler had six
 // equivalent-but-unlinked nodes to reconcile. They did not agree:
 //
-//   • index.astro          name "Best Western Vernal Hotel"          tel +14357896625
+//   • index.astro          name "Best Western Naples/Vernal Hotel"          tel +14357896625
 //   • dog-friendly-…       name "Best Western Extended Stay Vernal" tel +18015971696  ← different NUMBER
 //   • naples-utah-hotel    name "Best Western Extended Stay Vernal" tel +14357896625
 //   • oilfield-housing-…   name "Best Western Extended Stay Vernal" tel +18015971696  ← different NUMBER

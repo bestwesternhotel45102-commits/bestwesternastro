@@ -25,7 +25,7 @@ const bodyContent = `<section class="page-hero">
  <div class="page-hero-cnt">
  <p style="font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;color:var(--gold);font-weight:700;">Weekly Rates — Save More, Stay Longer</p>
  <h1 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:700;margin-bottom:18px;line-height:1.15;">Weekly Hotel Rates<br>in Vernal, Utah</h1>
- <p style="font-size:1.05rem;line-height:1.7;opacity:.88;max-width:620px;margin:0 auto 24px;font-weight:300;">Best Western Vernal Hotel quotes weekly rates directly — call with your dates and room type and the front desk will give you the current price for a 7-night stay. Nightly rates start at ${LOWEST_NIGHTLY} + tax, with free hot breakfast, free WiFi, free parking, and kitchenettes included.</p>
+ <p style="font-size:1.05rem;line-height:1.7;opacity:.88;max-width:620px;margin:0 auto 24px;font-weight:300;">Best Western Naples/Vernal Hotel quotes weekly rates directly — call with your dates and room type and the front desk will give you the current price for a 7-night stay. Nightly rates start at ${LOWEST_NIGHTLY} + tax, with free hot breakfast, free WiFi, free parking, and kitchenettes included.</p>
  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
   <a data-track="book_click" href="${BUSINESS.bookingUrl}" style="background:var(--gold);color:var(--navy);padding:13px 32px;border-radius:4px;text-decoration:none;font-weight:900;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;">${BUSINESS.directBooking.ctaLabel}</a>
   <a href="tel:${BUSINESS.phoneTel}" style="border:2px solid #fff;color:#fff;padding:12px 28px;border-radius:4px;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:1px;">📞 (435) 789-6625</a>
@@ -34,7 +34,7 @@ const bodyContent = `<section class="page-hero">
 </section>
 <div class="distance-bar">💰 NIGHTLY FROM ${LOWEST_NIGHTLY} · ${WEEKLY_CALL_LINE.toUpperCase()} · BREAKFAST INCLUDED</div>
 <div class="content-wrap">
-<div class="intro-pull"><strong>Staying in Vernal for a week or more?</strong> Best Western Vernal Hotel's weekly rates are designed for guests who need more than a night — oilfield crews, contractors, extended family visits, and recreational travelers exploring Dinosaur National Monument, Flaming Gorge, and the Uinta Mountains. The weekly price is not published here: it is set by the front desk against your dates and room type, so call ${BUSINESS.phoneDisplay} and ask. What is published is the nightly card — a Studio Queen at ${usd(RATES.nightly.studioQueen)} ${RATES.taxNote}, a Studio King at ${usd(RATES.nightly.studioKing)}, a Studio Two Queen at ${usd(RATES.nightly.studioTwoQueen)} — which gives you a firm ceiling to compare the weekly quote against.</div>
+<div class="intro-pull"><strong>Staying in Vernal for a week or more?</strong> Best Western Naples/Vernal Hotel's weekly rates are designed for guests who need more than a night — oilfield crews, contractors, extended family visits, and recreational travelers exploring Dinosaur National Monument, Flaming Gorge, and the Uinta Mountains. The weekly price is not published here: it is set by the front desk against your dates and room type, so call ${BUSINESS.phoneDisplay} and ask. What is published is the nightly card — a Studio Queen at ${usd(RATES.nightly.studioQueen)} ${RATES.taxNote}, a Studio King at ${usd(RATES.nightly.studioKing)}, a Studio Two Queen at ${usd(RATES.nightly.studioTwoQueen)} — which gives you a firm ceiling to compare the weekly quote against.</div>
 <div class="content-section">
  <h2>Weekly Rate Breakdown</h2>
 <div style="overflow-x:auto;margin:1.2rem 0;">
@@ -154,7 +154,7 @@ const bodyContent = `<section class="page-hero">
       <li><a href="/hotel-near-red-fleet-state-park" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);">Near Red Fleet State Park</a> <span style="color:var(--muted);font-size:.88em;">— 12 miles</span></li>
       <li><a href="/hotel-near-ashley-national-forest" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);">Near Ashley National Forest</a> <span style="color:var(--muted);font-size:.88em;">— 15 miles</span></li>
       <li><a href="/hotel-near-jensen-utah" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);">Near Jensen, Utah</a> <span style="color:var(--muted);font-size:.88em;">— 10 miles</span></li>
-      <li><a href="/naples-utah-hotel" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);">Near Naples, Utah</a> <span style="color:var(--muted);font-size:.88em;">— Minutes away — no hotel in Naples itself</span></li>
+      <li><a href="/naples-utah-hotel" style="color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(var(--gold-rgb),0.5);">Naples, Utah</a> <span style="color:var(--muted);font-size:.88em;">— Our home city, next door to Vernal</span></li>
      </ul>
     </div>
     <div>
@@ -168,7 +168,7 @@ const bodyContent = `<section class="page-hero">
     </div>
   </div>
   <div style="text-align:center;margin-top:2.6rem;">
-   <a href="/" style="display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:.85rem 1.8rem;border-radius:4px;text-decoration:none;letter-spacing:.04em;">← Back to Best Western Vernal Hotel</a>
+   <a href="/" style="display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:.85rem 1.8rem;border-radius:4px;text-decoration:none;letter-spacing:.04em;">← Back to Best Western Naples/Vernal Hotel</a>
   </div>
  </div>
 </section>
@@ -198,14 +198,14 @@ const bodyContent = `<section class="page-hero">
 ---
 
 <BaseLayout
-  title=`Weekly Hotel Rates in Vernal, Utah | Best Western Vernal Hotel — Call for Weekly Price`
-  description=`Weekly hotel rates at Best Western Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
+  title=`Weekly Hotel Rates in Vernal, Utah | Best Western Naples/Vernal Hotel — Call for Weekly Price`
+  description=`Weekly hotel rates at Best Western Naples/Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
   canonical=`https://bestwesternvernalhotel.com/weekly-hotel-rates-vernal-utah`
-  ogTitle=`Weekly Hotel Rates in Vernal, Utah | Best Western Vernal Hotel — Call for Weekly Price`
-  ogDescription=`Weekly hotel rates at Best Western Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
+  ogTitle=`Weekly Hotel Rates in Vernal, Utah | Best Western Naples/Vernal Hotel — Call for Weekly Price`
+  ogDescription=`Weekly hotel rates at Best Western Naples/Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
   ogImage=`https://bestwesternvernalhotel.com/images/35.webp`
-  twitterTitle=`Weekly Hotel Rates in Vernal, Utah | Best Western Vernal Hotel — Call for Weekly Price`
-  twitterDescription=`Weekly hotel rates at Best Western Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
+  twitterTitle=`Weekly Hotel Rates in Vernal, Utah | Best Western Naples/Vernal Hotel — Call for Weekly Price`
+  twitterDescription=`Weekly hotel rates at Best Western Naples/Vernal Hotel are quoted by phone — call (435) 789-6625 for your dates. Nightly rates from ${LOWEST_NIGHTLY} + tax. Free breakfast, kitchenettes, pet friendly.`
   twitterImage=`https://bestwesternvernalhotel.com/images/35.webp`
   lastUpdated=`April 2026`
 >

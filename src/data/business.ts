@@ -7,7 +7,7 @@
 // NAP/price mismatch becomes impossible (runbook Part 3).
 
 export const BUSINESS = {
-  name: 'Best Western Vernal Hotel',
+  name: 'Best Western Naples/Vernal Hotel',
   legalBrand: 'Best Western',
   // Phone — displayed and tel: forms exactly as used across the site.
   phoneDisplay: '(435) 789-6625',
@@ -20,11 +20,13 @@ export const BUSINESS = {
   // Address (NAP) — matches PostalAddress in every LocalBusiness block.
   address: {
     street: '1935 South 1500 East',
-    city: 'Vernal',
+    // Official Best Western record (property 45102), adopted by the owner
+    // 2026-12-23: the hotel's city is Naples, next door to Vernal.
+    city: 'Naples',
     region: 'UT',
     postalCode: '84078',
     country: 'US',
-    full: '1935 South 1500 East, Vernal, UT 84078',
+    full: '1935 South 1500 East, Naples, UT 84078',
   },
 
   geo: {

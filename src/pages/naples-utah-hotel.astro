@@ -13,8 +13,8 @@ const headExtras = `${ldScript(hotelNode())}`;
 const bodyContent = `<div class="page-hero">
   <div class="page-hero-cnt">
     <div class="eyebrow">📍 Naples, Utah · Uintah County</div>
-    <h1 class="htitle">Hotel Near<br><em>Naples, Utah</em></h1>
-    <p class="hsub">The closest full-service hotel to Naples, UT — just minutes away in neighboring Vernal. Hot breakfast, pet-friendly rooms, and weekly rates for every type of stay.</p>
+    <h1 class="htitle">Hotel in<br><em>Naples, Utah</em></h1>
+    <p class="hsub">Best Western Naples/Vernal Hotel is right here in Naples, UT, next door to Vernal. Hot breakfast, pet-friendly rooms, and weekly rates for every type of stay.</p>
     <div class="hbtns">
       <a data-track="book_click" href="${BUSINESS.bookingUrl}" class="btn-p">${BUSINESS.directBooking.ctaLabel}</a>
       <a href="tel:${BUSINESS.phoneTel}" class="btn-s">📞 (435) 789-6625</a>
@@ -23,11 +23,11 @@ const bodyContent = `<div class="page-hero">
 </div>
 
 <div class="distance-bar">
-  📍 Best Western Vernal Hotel — just minutes from Naples, Utah
+  📍 Best Western Naples/Vernal Hotel — in Naples, Utah, next door to Vernal
 </div>
 
 <div class="pbar">
-  <div class="pi"><span class="ic">🏙️</span><div><div class="label">Minutes from Naples</div><div class="sub">Closest full-service hotel</div></div></div>
+  <div class="pi"><span class="ic">🏙️</span><div><div class="label">In Naples, Utah</div><div class="sub">Next door to Vernal</div></div></div>
   <div class="pi"><span class="ic">🍳</span><div><div class="label">Free Breakfast</div><div class="sub">Hot breakfast every morning</div></div></div>
   <div class="pi"><span class="ic">🐶</span><div><div class="label">Pet Friendly</div><div class="sub">Dogs welcome</div></div></div>
   <div class="pi"><span class="ic">📅</span><div><div class="label">Weekly &amp; Monthly</div><div class="sub">Long-stay rates</div></div></div>
@@ -37,15 +37,15 @@ const bodyContent = `<div class="page-hero">
 <div class="content-wrap">
 
   <div class="intro-pull rv">
-    Naples, Utah is a small city in Uintah County sitting directly adjacent to Vernal — they share a border and for most practical purposes operate as a single community. If you're visiting Naples, working in Naples, or passing through the area, <strong>Best Western Vernal Hotel</strong> is your closest full-service lodging option, just a short drive away with full amenities, comfortable rooms, and rates for every length of stay.
+    Naples, Utah is a small city in Uintah County sitting directly adjacent to Vernal — they share a border and for most practical purposes operate as a single community. If you're visiting Naples, working in Naples, or passing through the area, <strong>Best Western Naples/Vernal Hotel</strong> is right here in Naples, with full amenities, comfortable rooms, and rates for every length of stay.
   </div>
 
   <section class="content-section rv">
     <h2>Naples and Vernal — Two Cities, One Community</h2>
     <p>Naples (population ~6,000) and Vernal (population ~10,000) sit side by side in the Uintah Basin, separated by a city limit line that most residents and visitors barely notice. The two cities share US-40, the main commercial corridor, utility infrastructure, and the same access to the surrounding recreation areas and energy industry.</p>
-    <p>For hotel guests, the practical reality is simple: there is no full-service hotel in Naples itself. Best Western Vernal Hotel is the closest quality lodging option, and the drive between the two cities is a matter of minutes.</p>
+    <p>For hotel guests, that means one stay covers both: Best Western Naples/Vernal Hotel is at ${BUSINESS.address.full}, and downtown Vernal is a few minutes up the road.</p>
     <div class="pro-tip">
-      <p><strong>Local note:</strong> If you're searching for a "Naples Utah hotel" and coming up short, that's why. Vernal is where the hotels are — and we're the closest and most complete option to the Naples area.</p>
+      <p><strong>Local note:</strong> Best Western lists us as the Naples/Vernal hotel because we sit in Naples and serve both cities. Search for either one and you will find us.</p>
     </div>
   </section>
 
@@ -86,7 +86,7 @@ const bodyContent = `<div class="page-hero">
   </section>
 
   <section class="content-section rv">
-    <h2>What You Get at Best Western Vernal Hotel</h2>
+    <h2>What You Get at Best Western Naples/Vernal Hotel</h2>
     <p>A full-service hotel experience — not a budget motel or a bare-bones long-stay property. Every room includes the same complete amenity set whether you're here for one night or three months.</p>
     <div class="included-box">
       <h3>Included With Every Stay</h3>
@@ -206,14 +206,14 @@ const bodyContent = `<div class="page-hero">
     </div>
   </div>
   <div style="text-align:center;margin-top:2.6rem;">
-   <a href="/" style="display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:.85rem 1.8rem;border-radius:4px;text-decoration:none;letter-spacing:.04em;">← Back to Best Western Vernal Hotel</a>
+   <a href="/" style="display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:.85rem 1.8rem;border-radius:4px;text-decoration:none;letter-spacing:.04em;">← Back to Best Western Naples/Vernal Hotel</a>
   </div>
  </div>
 </section>
 <!-- ===== /MESH ===== -->
 <div class="cta-contact">
-  <h2>Book Your Stay Near Naples, Utah</h2>
-  <p>Just minutes from Naples — call, text, or book online to lock in your room.</p>
+  <h2>Book Your Stay in Naples, Utah</h2>
+  <p>Right here in Naples, next door to Vernal — call, text, or book online to lock in your room.</p>
   <div class="contact-options">
     <a href="tel:${BUSINESS.phoneTel}" class="contact-opt"><span class="icon">📞</span><span class="lbl">Call Us</span><span class="val">${BUSINESS.phoneDisplay}</span></a>
     <a href="sms:${BUSINESS.phoneTel}" class="contact-opt"><span class="icon">💬</span><span class="lbl">Text or WhatsApp</span><span class="val">${BUSINESS.phoneDisplay}</span></a>
@@ -230,16 +230,16 @@ const bodyContent = `<div class="page-hero">
         <div class="gline"></div>
       </div>
       <div class="faq-list">
-        <div class="faq-item"><button class="faq-q">Is there a hotel in Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples, Utah does not have a full-service hotel within its city limits. The closest hotel isBest Western Vernal Hotel, located just minutes away in neighboring Vernal. The two cities share a border and are functionally a single community — the drive between them is brief.</p></div></div>
-        <div class="faq-item"><button class="faq-q">How far is Best Western Vernal Hotel from Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Best Western Vernal Hotel is just a few minutes' drive from Naples. The two cities are adjacent, sharing the US-40 corridor through the Uintah Basin.</p></div></div>
-        <div class="faq-item"><button class="faq-q">Is the Best Western Vernal Hotel pet friendly? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. We have designated pet-friendly rooms for guests traveling with dogs and cats. Let us know you'll have a pet when you book or call ahead to confirm availability.</p></div></div>
-        <div class="faq-item"><button class="faq-q">Are there weekly hotel rates near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. Best Western Vernal Hotel offers weekly and monthly rates that are significantly lower than nightly pricing. Call us at <a href="tel:${BUSINESS.phoneTel}">(435) 789-6625</a> for current long-stay pricing.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Is there a hotel in Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. Best Western Naples/Vernal Hotel is in Naples, at ${BUSINESS.address.full}. Naples and Vernal share a border and work as a single community, so the hotel serves both.</p></div></div>
+        <div class="faq-item"><button class="faq-q">How far is Best Western Naples/Vernal Hotel from Vernal? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>The hotel is in Naples, a few minutes' drive from downtown Vernal. The two cities are adjacent, sharing the US-40 corridor through the Uintah Basin.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Is the Best Western Naples/Vernal Hotel pet friendly? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. We have designated pet-friendly rooms for guests traveling with dogs and cats. Let us know you'll have a pet when you book or call ahead to confirm availability.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Are there weekly hotel rates near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. Best Western Naples/Vernal Hotel offers weekly and monthly rates that are significantly lower than nightly pricing. Call us at <a href="tel:${BUSINESS.phoneTel}">(435) 789-6625</a> for current long-stay pricing.</p></div></div>
         <div class="faq-item"><button class="faq-q">Is breakfast included at the hotel near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. A hot breakfast is included with every stay — nightly, weekly, or monthly.</p></div></div>
-        <div class="faq-item"><button class="faq-q">Is there truck parking near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. Best Western Vernal Hotel has on-site parking suitable for work trucks, trailers, and larger vehicles. A common need for contractors and energy workers in the Naples–Vernal area.</p></div></div>
+        <div class="faq-item"><button class="faq-q">Is there truck parking near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. Best Western Naples/Vernal Hotel has on-site parking suitable for work trucks, trailers, and larger vehicles. A common need for contractors and energy workers in the Naples–Vernal area.</p></div></div>
         <div class="faq-item"><button class="faq-q">What is Naples, Utah known for? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples is a residential city in Uintah County, sitting adjacent to Vernal in the northeastern Utah basin. The broader Naples–Vernal area is known as the gateway to Dinosaur National Monument and Flaming Gorge, and as a hub for the Uintah Basin oil and gas industry.</p></div></div>
-        <div class="faq-item"><button class="faq-q">How far is Naples, Utah from Dinosaur National Monument? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples is approximately 20–25 minutes from the Utah entrance to Dinosaur National Monument. Staying at Best Western Vernal Hotel puts you in a very similar position — a short drive from the monument's Quarry Visitor Center.</p></div></div>
+        <div class="faq-item"><button class="faq-q">How far is Naples, Utah from Dinosaur National Monument? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples is approximately 20–25 minutes from the Utah entrance to Dinosaur National Monument. Staying at Best Western Naples/Vernal Hotel puts you in a very similar position — a short drive from the monument's Quarry Visitor Center.</p></div></div>
         <div class="faq-item"><button class="faq-q">Can I book rooms for a work crew near Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Yes. We regularly accommodate oilfield workers, construction crews, and contractors working in the Naples–Vernal area. Corporate billing and weekly rates are available. Call us to discuss your crew's needs.</p></div></div>
-        <div class="faq-item"><button class="faq-q">What is the zip code for Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples, Utah zip code is 84078. It is located in Uintah County, directly adjacent to Vernal (84078 and 84078 share the same zip code — Naples and Vernal both fall under 84078).</p></div></div>
+        <div class="faq-item"><button class="faq-q">What is the zip code for Naples, Utah? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Naples, Utah uses ZIP code 84078, the same ZIP code as Vernal. It is in Uintah County, directly adjacent to Vernal.</p></div></div>
       </div>
     </div>
   </div>
@@ -247,8 +247,8 @@ const bodyContent = `<div class="page-hero">
 ---
 
 <BaseLayout
-  title=`Hotel Near Naples, Utah | Best Western Vernal Hotel`
-  description=`Looking for a hotel near Naples, Utah? Best Western Vernal Hotel is just minutes away — the closest full-service hotel to Naples, UT. Pet friendly, weekly rates, free breakfast. Call (435) 789-6625.`
+  title=`Hotel in Naples, Utah | Best Western Naples/Vernal Hotel`
+  description=`Best Western Naples/Vernal Hotel is in Naples, Utah, next door to Vernal. Kitchenettes, free hot breakfast, pet-friendly rooms and weekly rates. Call (435) 789-6625.`
   canonical=`https://bestwesternvernalhotel.com/naples-utah-hotel`
   ogImage=`https://bestwesternvernalhotel.com/images/35.webp`
   twitterImage=`https://bestwesternvernalhotel.com/images/35.webp`

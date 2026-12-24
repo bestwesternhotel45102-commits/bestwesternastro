@@ -21,7 +21,7 @@ Documents written: PHASE-1-DISCOVERY.md, TECHNICAL-AUDIT.md, FACTS-REQUIRING-VER
 
 ## Owner decisions (2026-12-10)
 
-1. **Name.** "Best Western Vernal Hotel" is the working public name. It is not to be changed anywhere until the exact name on the official Best Western property record has been checked. "Best Western Vernal Inn" is not used. No name is to be inferred from the booking URL.
+1. **Name.** Decided 2026-12-23: the official Best Western name, **"Best Western Naples/Vernal Hotel"** (property 45102, 1935 S 1500 E, Naples, UT 84078, as on BestWestern.com), is used everywhere: site, schema, listings. "Best Western Vernal Inn" is not used. The short header mark "Best Western · Vernal" is a logo label, not the listed name. (Before 2026-12-23 the working name was "Best Western Vernal Hotel".)
 2. **Executive Inn.** Not mentioned anywhere: no history section, no before-and-after, no transformation video section, and not in metadata, schema, alt text or supporting content.
 3. **Extended stay.** The hotel is also an extended-stay property, and the earlier ban on the phrase is withdrawn. It is part of the positioning: a comfortable traditional hotel and a convenient extended-stay option. Use it naturally in titles, descriptions, headings, copy and FAQs where relevant. Conditions: do not imply every room has a kitchenette; say which room types do; do not invent weekly or monthly rates, discounts, minimum stays or packages; confirm any extended-stay policy with management; do not build several pages for the same extended-stay search.
 4. **Review rating.** Unsourced rating and review count removed. None to be added back without a documented source shown to the owner first.

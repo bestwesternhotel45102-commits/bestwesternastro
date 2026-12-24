@@ -56,7 +56,7 @@ const attr = (s: string): string => amp(s).replace(/"/g, '&quot;');
 const jsArg = (s: string): string =>
   attr(s.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 
-const hotelDescription = `Newly renovated Best Western Vernal Hotel in Vernal, Utah. Nightly rates from ${LOWEST_NIGHTLY} + tax; weekly rates available — call for price. Free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly rooms, and heated floors in the dining room.`;
+const hotelDescription = `Newly renovated Best Western Naples/Vernal Hotel in Vernal, Utah. Nightly rates from ${LOWEST_NIGHTLY} + tax; weekly rates available — call for price. Free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly rooms, and heated floors in the dining room.`;
 
 const headExtras = `<!-- The reel's opening photograph is the largest thing above the fold and was
      queueing behind 28 other images; measured on an 8 Mbps connection it did not
@@ -85,7 +85,7 @@ ${ldScript(hotelNodeFull(hotelDescription))}
  "@type": "Person",
  "name": "Paresh Ghandi",
  "jobTitle": "Owner / Manager",
- "description": "Local Vernal owner of Best Western Vernal Hotel, committed to warm hospitality in the Uintah Basin.",
+ "description": "Local Vernal owner of Best Western Naples/Vernal Hotel, committed to warm hospitality in the Uintah Basin.",
  "url": "https://bestwesternvernalhotel.com/video",
  "worksFor": ${JSON.stringify(hotelRef())}
  }
@@ -97,7 +97,7 @@ ${ldScript(hotelNodeFull(hotelDescription))}
  "mainEntity": [
  {
  "@type": "Question",
- "name": "What are the weekly rates at Best Western Vernal Hotel?",
+ "name": "What are the weekly rates at Best Western Naples/Vernal Hotel?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Weekly rates are quoted by phone — call (435) 789-6625 for current weekly pricing. Published nightly rates start at ${LOWEST_NIGHTLY} + tax for a Studio King. Monthly rates and corporate billing for long-term stays are also available by phone."
@@ -105,7 +105,7 @@ ${ldScript(hotelNodeFull(hotelDescription))}
  },
  {
  "@type": "Question",
- "name": "Is Best Western Vernal Hotel pet friendly?",
+ "name": "Is Best Western Naples/Vernal Hotel pet friendly?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Yes. Up to two dogs per room, 80 lb limit per dog. Pet fee is $30/day plus a $100 refundable deposit at check-in. Other pets may be approved with prior notice — call (435) 789-6625."
@@ -113,7 +113,7 @@ ${ldScript(hotelNodeFull(hotelDescription))}
  },
  {
  "@type": "Question",
- "name": "Does Best Western Vernal Hotel include free breakfast?",
+ "name": "Does Best Western Naples/Vernal Hotel include free breakfast?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Yes. A free hot breakfast is included every day — hot dishes, pancakes, pastries, fruit, juice, and coffee. No extra charge, served daily."
@@ -129,10 +129,10 @@ ${ldScript(hotelNodeFull(hotelDescription))}
  },
  {
  "@type": "Question",
- "name": "How far is Best Western Vernal Hotel from Dinosaur National Monument?",
+ "name": "How far is Best Western Naples/Vernal Hotel from Dinosaur National Monument?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Dinosaur National Monument is approximately 20 minutes from Best Western Vernal Hotel at 1935 South 1500 East, Vernal, UT 84078."
+ "text": "Dinosaur National Monument is approximately 20 minutes from Best Western Naples/Vernal Hotel at 1935 South 1500 East, Naples, UT 84078."
  }
  }
  ]
@@ -318,7 +318,7 @@ const bodyContent = `
 
 <!-- PAGE SUMMARY BAR — AI-extractable content, visible to all crawlers -->
 <div class="page-summary-bar" role="complementary" aria-label="Quick summary">
- <strong>Best Western Vernal Hotel</strong> — Hotel in Vernal, Utah. Nightly rates from ${LOWEST_NIGHTLY} + tax (Studio King). Weekly rates — call for price. Free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly rooms, free WiFi and free parking. Located at 1935 South 1500 East, Vernal, UT 84078 — 0.6 miles from Vernal Regional Airport, near Dinosaur National Monument. Book online at BestWestern.com or call <strong>(435) 789-6625</strong>.
+ <strong>Best Western Naples/Vernal Hotel</strong> — Hotel in Vernal, Utah. Nightly rates from ${LOWEST_NIGHTLY} + tax (Studio King). Weekly rates — call for price. Free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly rooms, free WiFi and free parking. Located at 1935 South 1500 East, Naples, UT 84078 — 0.6 miles from Vernal Regional Airport, near Dinosaur National Monument. Book online at BestWestern.com or call <strong>(435) 789-6625</strong>.
 </div>
 
 <!-- NAV -->
@@ -329,7 +329,7 @@ const bodyContent = `
      its rate laid over the photograph, and closes on the pool, hot tub and
      fitness center. Slides and rates both come from
      src/data/heroShowcase.ts → src/data/rates.ts; nothing is hardcoded here. -->
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Best Western Vernal Hotel — rooms and rates">
+<section class="hero" id="hero" aria-roledescription="carousel" aria-label="Best Western Naples/Vernal Hotel — rooms and rates">
 ${HERO_SLIDES.map((s, i) => `<div class="hero-slide ${s.kb}${i === 0 ? ' active' : ''}" role="img" aria-label="${s.alt}"><div class="hero-kb"${i === 0 ? ` style="background-image:url('${s.image}')"` : ` data-bg="${s.image}"`}${s.portrait ? ` data-bg-portrait="${s.portrait}"` : ''}></div></div>`).join('\n')}
  <div class="hero-ov"></div>
  <div class="hero-cnt">
@@ -393,7 +393,7 @@ ${HERO_SLIDES.map((s, i) => {
  <!-- PET FRIENDLY BADGE -->
  <a href="#rooms" onclick="st(document.querySelector('[onclick*=pet]'),'pet')" class="pet-badge">
  <div class="pet-badge-img">
- <img src="images/puppy.webp" alt="Pet Friendly Hotel Vernal Utah — Dogs Welcome at Best Western Vernal Hotel">
+ <img src="images/puppy.webp" alt="Pet Friendly Hotel Vernal Utah — Dogs Welcome at Best Western Naples/Vernal Hotel">
  </div>
  <div class="pet-badge-footer">
  <span class="pet-paw-icon">🐾</span>
@@ -472,7 +472,7 @@ ${HERO_SLIDES.map((s, i) => {
       weekly stays by phone, and this table is exactly the surface an assistant
       would scrape a stale number off. -->
  <div class="rates-table-wrap">
- <table class="rates-table" aria-label="Room Rates — Best Western Vernal Hotel Utah">
+ <table class="rates-table" aria-label="Room Rates — Best Western Naples/Vernal Hotel Utah">
  <thead>
  <tr>
  <th>Room Type</th>
@@ -562,7 +562,7 @@ ${HERO_SLIDES.map((s, i) => {
  <div class="sb-content">
  <p class="sb-eyebrow">✦ See the Transformation ✦</p>
  <h2 class="sb-title">Watch Our Story</h2>
- <p class="sb-sub">A warm, cinematic look at everything that's new, beautiful, and waiting for you at Best Western Vernal Hotel.</p>
+ <p class="sb-sub">A warm, cinematic look at everything that's new, beautiful, and waiting for you at Best Western Naples/Vernal Hotel.</p>
  <a href="/video" class="sb-play-btn" aria-label="Watch presentation">
  <span class="sb-play-ring"></span>
  <span class="sb-play-icon">▶</span>
@@ -600,7 +600,7 @@ ${HERO_SLIDES.map((s, i) => {
  id="ownerVideo"
  class="frame-video"
  src="https://www.youtube.com/embed/muU4RyNBzQI?si=UDQjYvrGPWQhwdg4"
- title="Best Western Vernal Hotel — Owner's Welcome & Property Walkthrough"
+ title="Best Western Naples/Vernal Hotel — Owner's Welcome & Property Walkthrough"
  frameborder="0"
  loading="lazy"
  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -632,7 +632,7 @@ ${HERO_SLIDES.map((s, i) => {
 
  <div class="owner-sig">
  <div class="owner-sig-name">The Owner</div>
- <div class="owner-sig-title">Best Western Vernal Hotel · Vernal, Utah</div>
+ <div class="owner-sig-title">Best Western Naples/Vernal Hotel · Vernal, Utah</div>
  </div>
  </div>
 
@@ -716,7 +716,7 @@ ${p.link ? ` <p class="room-detail-links" style="margin:0 0 4px;"><a href="${p.l
      room from nearly the same spot. Alt text describes the room, which is what
      is in the frame; the breakfast is not. -->
 <section class="bkhero rv">
- <img src="images/Breakfast-Room.webp" alt="Breakfast dining room with marble-topped tables, ring pendant lights and lounge seating beyond — Best Western Vernal Hotel, Vernal Utah" loading="lazy" decoding="async">
+ <img src="images/Breakfast-Room.webp" alt="Breakfast dining room with marble-topped tables, ring pendant lights and lounge seating beyond — Best Western Naples/Vernal Hotel, Vernal Utah" loading="lazy" decoding="async">
  <div class="bkov"></div>
  <div class="bkcnt">
  <p class="tag">✦ Every Morning, On Us</p>
@@ -888,12 +888,12 @@ ${p.link ? ` <p class="room-detail-links" style="margin:0 0 4px;"><a href="${p.l
 <!-- CTA -->
 <section class="cta rv">
  <h2>Ready to Feel at Home?</h2>
- <p>Book your stay at Best Western Vernal Hotel — Vernal tonight.<br>Great rooms, free breakfast, and a warm welcome waiting for you.</p>
+ <p>Book your stay at Best Western Naples/Vernal Hotel — Vernal tonight.<br>Great rooms, free breakfast, and a warm welcome waiting for you.</p>
  <div class="cta-btns">
  <a data-track="book_click" href="${BUSINESS.bookingUrl}" class="btn-p">${BUSINESS.directBooking.ctaLabel}</a>
  <a href="tel:${BUSINESS.phoneTel}" class="btn-s" style="color:var(--navy);border-color:var(--navy);">📞 (435) 789-6625</a>
  </div>
- <p class="cta-info">1935 South 1500 East, Vernal, UT &nbsp;|&nbsp; <a href="https://bestwesternvernalhotel.com">bestwesternvernalhotel.com</a></p>
+ <p class="cta-info">1935 South 1500 East, Naples, UT &nbsp;|&nbsp; <a href="https://bestwesternvernalhotel.com">bestwesternvernalhotel.com</a></p>
 </section>
 
 <!-- FOOTER -->
@@ -1199,13 +1199,13 @@ if (ownerOverlay && ownerIframe) {
 ---
 
 <BaseLayout
-  title=`Hotel in Vernal, UT | Best Western Vernal Hotel — Rooms from ${LOWEST_NIGHTLY}/night`
-  description=`Best Western Vernal Hotel in Vernal, Utah — nightly rates from ${LOWEST_NIGHTLY} + tax, weekly rates by phone, free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly, free WiFi & parking. 0.6 miles from Vernal Regional Airport. Call (435) 789-6625.`
+  title=`Hotel in Vernal, UT | Best Western Naples/Vernal Hotel — Rooms from ${LOWEST_NIGHTLY}/night`
+  description=`Best Western Naples/Vernal Hotel in Vernal, Utah — nightly rates from ${LOWEST_NIGHTLY} + tax, weekly rates by phone, free hot breakfast daily, full kitchenettes, jacuzzi studios, pet friendly, free WiFi & parking. 0.6 miles from Vernal Regional Airport. Call (435) 789-6625.`
   canonical=`https://bestwesternvernalhotel.com/`
-  ogTitle=`Hotel in Vernal, UT | Best Western Vernal Hotel`
+  ogTitle=`Hotel in Vernal, UT | Best Western Naples/Vernal Hotel`
   ogDescription=`Nightly rates from ${LOWEST_NIGHTLY} + tax; weekly rates — call for price. Free hot breakfast, full kitchenettes, jacuzzi studios, pet friendly. 0.6 miles from Vernal Regional Airport.`
   ogImage=`https://bestwesternvernalhotel.com/images/35.webp`
-  twitterTitle=`Hotel in Vernal, UT | Best Western Vernal Hotel`
+  twitterTitle=`Hotel in Vernal, UT | Best Western Naples/Vernal Hotel`
   twitterDescription=`Nightly rates from ${LOWEST_NIGHTLY} + tax; weekly rates — call for price. Free hot breakfast, kitchenettes, jacuzzi studios, pet friendly. Near Dinosaur National Monument.`
   twitterImage=`https://bestwesternvernalhotel.com/images/35.webp`
   hreflang=`https://bestwesternvernalhotel.com/`

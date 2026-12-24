@@ -2,6 +2,29 @@
 
 One entry per release. Each entry records what changed, why, how it was tested, and the 7/28/60/90-day checkpoints once it is live.
 
+## 2026-12-23 — Official name and city: Best Western Naples/Vernal Hotel, Naples
+
+Status: **implemented and verified locally. Not committed, not pushed, not live.** Awaiting owner review.
+
+Why: BestWestern.com lists property 45102 as "Best Western Naples/Vernal Hotel", 1935 S 1500 E, **Naples**, UT 84078. The site said "Best Western Vernal Hotel" in Vernal. One name, address and phone everywhere is the first fix in the SEO campaign plan, and the online travel agencies copy the Best Western record. The owner adopted the official name on 2026-12-23.
+
+### Changes
+
+| File | Change |
+| --- | --- |
+| `src/data/business.ts` | `name` is "Best Western Naples/Vernal Hotel"; `address.city` is Naples, so the footer address and every schema `PostalAddress` follow. |
+| 38 files in `src/` | 349 uses of "Best Western Vernal Hotel" in titles, descriptions, copy, alt text and JSON-LD now read "Best Western Naples/Vernal Hotel". |
+| Pages with a typed-in address | "1935 South 1500 East, Vernal, UT" now reads Naples. |
+| 18 pages, "Plan your stay" links | "Near Naples, Utah — no hotel in Naples itself" now reads "Naples, Utah — Our home city, next door to Vernal". It was no longer true. |
+| `src/pages/naples-utah-hotel.astro` | Was built on "there is no hotel in Naples; we are minutes away in Vernal". Now says the hotel is in Naples, next door to Vernal: H1, hero, ribbon, intro, local note, two FAQs, title and description. The garbled ZIP-code answer and an "isBest" typo were fixed. |
+| `src/components/Footer.astro` | "· Naples, Utah". |
+| Unchanged | Domain, URLs, the header mark "Best Western · Vernal", and "Vernal" in copy, which is what most guests search for. |
+
+### After release
+
+- Change the Google Business Profile name to match, or confirm it already does.
+- Ask Best Western to check that its own amenity list includes the hot tub.
+
 ## 2026-12-22 — Corporate & crew lodging page indexed; public email replaced
 
 Status: **implemented and verified locally. Not committed, not pushed, not live.** Awaiting owner review.

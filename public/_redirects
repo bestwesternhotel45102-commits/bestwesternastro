@@ -1,4 +1,4 @@
-# Best Western Vernal Hotel — Netlify _redirects
+# Best Western Naples/Vernal Hotel — Netlify _redirects
 # 301 redirects consolidating duplicate pages onto canonical URLs.
 
 /extended-stay        /long-stay-hotel-vernal-utah    301
